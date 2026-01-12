@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { FaPhone, FaBars, FaTimes } from 'react-icons/fa';
 import Logo from '../components/Logo';
 import Navigation from '../components/Navigation';
@@ -8,19 +9,35 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className="bg-gradient-to-t from-slate-900 to-slate-800 text-white py-4 sticky top-0 z-50 shadow-lg">
+    <motion.header
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6 }}
+      className="bg-gradient-to-t from-slate-900 to-slate-800 text-white py-4 sticky top-0 z-50 shadow-lg"
+    >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Logo/>
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <Logo/>
+          </motion.div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="hidden md:flex items-center gap-8"
+          >
             <Navigation/>
 
             {/* Phone */}
             <div className="flex items-center gap-2">
-              <div className="bg-gradient-to-b from-slate-700 to-slate-800 p-3 rounded-full shadow-lg">
+              <div className="bg-gradient-to-b from-slate-700 to-slate-800 p-3 rounded-full shadow-lg hover:scale-110 transition-transform">
                 <FaPhone className="text-white text-lg"/>
               </div>
               <div>
@@ -33,34 +50,46 @@ const Header = () => {
 
             {/* CTA Button */}
             <Button variant="secondary">GET A QUOTE</Button>
-          </div>
+          </motion.div>
 
           {/* Mobile Menu Button */}
-          <button
+          <motion.button
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
             className="md:hidden text-2xl"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
+            whileTap={{ scale: 0.9 }}
           >
             {isMenuOpen ? <FaTimes/> : <FaBars/>}
-          </button>
+          </motion.button>
         </div>
 
         {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden mt-4 pb-4">
-            <Navigation mobile/>
-            <div className="flex flex-col gap-4 mt-4">
-              <a href="tel:123-456-7890" className="flex items-center gap-2">
-                <FaPhone className="text-secondary"/>
-                <span>123-456-7890</span>
-              </a>
-              <Button variant="secondary" className="w-full">
-                GET A QUOTE
-              </Button>
-            </div>
-          </div>
-        )}
+        <AnimatePresence>
+          {isMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3 }}
+              className="md:hidden mt-4 pb-4 overflow-hidden"
+            >
+              <Navigation mobile/>
+              <div className="flex flex-col gap-4 mt-4">
+                <a href="tel:123-456-7890" className="flex items-center gap-2 hover:text-secondary transition">
+                  <FaPhone className="text-secondary"/>
+                  <span>123-456-7890</span>
+                </a>
+                <Button variant="secondary" className="w-full">
+                  GET A QUOTE
+                </Button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
-    </header>
+    </motion.header>
   );
 };
 

@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { FaWrench, FaShower, FaFire, FaTint } from 'react-icons/fa';
 import ServiceCard from '../components/ServiceCard';
 
@@ -14,11 +15,18 @@ const ServicesBar = () => {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {services.map((service, index) => (
-            <ServiceCard
+            <motion.div
               key={index}
-              icon={service.icon}
-              title={service.title}
-            />
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
+              <ServiceCard
+                icon={service.icon}
+                title={service.title}
+              />
+            </motion.div>
           ))}
         </div>
       </div>
